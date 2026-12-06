@@ -17,7 +17,7 @@ Groupe 04 · SGBD : Oracle (SQL Developer)
     M1.2_02_Chargement.sql     chargement des CSV et traitement des défauts
     M1.2_03_Controle.sql       valeurs de contrôle C1 à C9 et 10 requêtes
                                métier, résultats en commentaire
-    M1.2_04_Jeu_de_donnees_extra.sql
+    M1.2_04_jeu_de_donnees_extra.sql
                                jeu de données fictif pour ARTISTE et JOUER
 
   Données sources : scenes.csv, spectateurs.csv, concerts.csv,
@@ -42,7 +42,7 @@ sur la PDB FREEPDB1 du kit).
          billets.csv     -> STG_BILLETS (385 149 lignes, quelques minutes)
   4) L2_Chargement/M1.2_02_Chargement.sql
   5) L2_Chargement/M1.2_03_Controle.sql
-  6) L2_Chargement/M1.2_04_Jeu_de_donnees_extra.sql (facultatif)
+  6) L2_Chargement/M1.2_04_jeu_de_donnees_extra.sql (facultatif)
 
 Tous les scripts sont ré-exécutables : 01 supprime les tables existantes,
 02 et 04 vident d'abord les données qu'ils chargent. 02 vide aussi JOUER :
@@ -172,7 +172,7 @@ Les requêtes métier portent sur BILLET (données dédoublonnées).
        (pic de mise en vente)                             fenêtrage
 
 
-8. DONNÉES ARTISTES (M1.2_04_Jeu_de_donnees_extra.sql)
+8. DONNÉES ARTISTES (M1.2_04_jeu_de_donnees_extra.sql)
 ---------------------------------------------------------------------
 Les CSV ne contiennent pas d'artistes. Le script ajoute un jeu de
 données fictif :
