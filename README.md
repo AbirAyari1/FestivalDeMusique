@@ -193,3 +193,20 @@ FREEPDB1), sans erreur, puis ré-exécuté sur la base déjà remplie, sans
 erreur. Les valeurs de contrôle ont été vérifiées par un second calcul
 indépendant, fait directement sur les CSV : les deux donnent les mêmes
 chiffres.
+
+10. DÉCLARATION RELATIVE À L'UTILISATION DE L'INTELLIGENCE ARTIFICIELLE
+---------------------------------------------------------------------
+
+Dans le cadre de ce projet, des outils d'intelligence artificielle générative ont été utilisés comme outils d'assistance au développement.
+
+Leur utilisation a notamment pu concerner :
+- L'aide à la compréhension de certaines notions SQL et Oracle.
+- L'assistance à la rédaction, à la reformulation et à la structuration de la documentation.
+- L'aide à l'identification et à la résolution de certaines erreurs rencontrées lors du développement et de l'exécution des scripts SQL.
+- La clarification de certaines méthodes de chargement, de normalisation et de contrôle des données.
+
+Les propositions générées par ces outils ont été analysées, adaptées et vérifiées par les membres du groupe. Les scripts SQL ont été exécutés dans Oracle SQL Developer et les résultats ont fait l'objet de contrôles, notamment par comparaison avec un calcul indépendant effectué directement à partir des fichiers CSV.
+
+L'intelligence artificielle a constitué un outil d'assistance et non un substitut au travail de conception, de développement, de vérification et de validation réalisé par les membres du groupe.
+
+Les membres du groupe restent responsables du contenu final, des choix techniques et des résultats présentés dans ce projet.
