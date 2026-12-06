@@ -1,23 +1,28 @@
-DROP TABLE JOUER CASCADE CONSTRAINTS;
-DROP TABLE RATTACHER CASCADE CONSTRAINTS;
-DROP TABLE BILLET CASCADE CONSTRAINTS;
-DROP TABLE CONCERT CASCADE CONSTRAINTS;
-DROP TABLE ARTISTE CASCADE CONSTRAINTS;
-DROP TABLE SPECTATEUR CASCADE CONSTRAINTS;
-DROP TABLE SCENE CASCADE CONSTRAINTS;
-DROP TABLE PERSONNE CASCADE CONSTRAINTS;
-
---===============================--
 -- ============================================================
 -- PROJET : FESTIVAL DE MUSIQUE SUR TROIS SCENES
 -- SCRIPT DE CREATION DES TABLES
 -- SGBD : ORACLE
+-- Ré-exécutable : supprime d'abord les tables existantes
+-- (aucune erreur sur une base neuve).
 -- ============================================================
+
+-- Lignes vides acceptées dans les instructions (utile sous SQL*Plus)
+SET SQLBLANKLINES ON
+
+BEGIN
+  FOR t IN (SELECT table_name FROM user_tables
+            WHERE table_name IN ('JOUER', 'RATTACHER', 'BILLET', 'CONCERT',
+                                 'ARTISTE', 'SPECTATEUR', 'SCENE', 'PERSONNE')) LOOP
+    EXECUTE IMMEDIATE 'DROP TABLE ' || t.table_name || ' CASCADE CONSTRAINTS PURGE';
+  END LOOP;
+END;
+/
 
 
 -- ============================================================
 -- 1. PERSONNE
 -- Table mère de SPECTATEUR et ARTISTE
+-- (héritage : une table mère et une table par sous-type)
 -- ============================================================
 
 CREATE TABLE PERSONNE (
@@ -32,6 +37,7 @@ CREATE TABLE PERSONNE (
 
 -- ============================================================
 -- 2. SCENE
+-- Le siège et les trois sites du festival
 -- ============================================================
 
 CREATE TABLE SCENE (
@@ -46,27 +52,27 @@ CREATE TABLE SCENE (
     CONSTRAINT CK_SCENE_NOM
         CHECK (nom IN (
             'Siège',
-            'Site Scène Nord',
-            'Site Scène Sud',
-            'Site Scène Est'
+            'Scène Nord',
+            'Scène Sud',
+            'Scène Est'
         )),
 
     CONSTRAINT CK_SCENE_ROLE
-        CHECK (role IN ('siège', 'site'))
+        CHECK (role IN ('Siège', 'Site'))
 );
 
 
 -- ============================================================
 -- 3. SPECTATEUR
--- Sous-classe de PERSONNE
+-- Sous-classe de PERSONNE, rattachée à une seule scène
 -- ============================================================
 
 CREATE TABLE SPECTATEUR (
-    id_personne NUMBER,
-    ville       VARCHAR2(100),
-    email       VARCHAR2(150),
-    telephone   VARCHAR2(20),
-    id_scene    NUMBER,
+    id_personne      NUMBER,
+    email            VARCHAR2(150),
+    telephone        VARCHAR2(20),
+    date_inscription DATE NOT NULL,
+    id_scene         NUMBER NOT NULL,
 
     CONSTRAINT PK_SPECTATEUR
         PRIMARY KEY (id_personne),
@@ -78,6 +84,9 @@ CREATE TABLE SPECTATEUR (
     CONSTRAINT FK_SPECT_SCENE
         FOREIGN KEY (id_scene)
         REFERENCES SCENE (id_scene),
+
+    CONSTRAINT UQ_SPECT_EMAIL
+        UNIQUE (email),
 
     CONSTRAINT CK_SPECT_EMAIL
         CHECK (
@@ -156,6 +165,7 @@ CREATE TABLE CONCERT (
 -- ============================================================
 -- 6. BILLET
 -- Relation réflexive : un billet peut référencer un autre billet
+-- Statut : PAYE (CONFIRMEE dans le CSV) ou ANNULE (ANNULEE)
 -- ============================================================
 
 CREATE TABLE BILLET (
@@ -190,40 +200,12 @@ CREATE TABLE BILLET (
         CHECK (montant >= 0),
 
     CONSTRAINT CK_BILLET_STATUT
-        CHECK (statut IN (
-            'RESERVE',
-            'PAYE',
-            'ANNULE',
-            'INVITE'
-        ))
+        CHECK (statut IN ('PAYE', 'ANNULE'))
 );
 
 
 -- ============================================================
--- 7. RATTACHER
--- Association entre SPECTATEUR et SCENE
--- ============================================================
-
-CREATE TABLE RATTACHER (
-    id_personne     NUMBER,
-    id_scene        NUMBER,
-    date_inscription DATE NOT NULL,
-
-    CONSTRAINT PK_RATTACHER
-        PRIMARY KEY (id_personne, id_scene),
-
-    CONSTRAINT FK_RATT_PERSONNE
-        FOREIGN KEY (id_personne)
-        REFERENCES SPECTATEUR (id_personne),
-
-    CONSTRAINT FK_RATT_SCENE
-        FOREIGN KEY (id_scene)
-        REFERENCES SCENE (id_scene)
-);
-
-
--- ============================================================
--- 8. JOUER
+-- 7. JOUER
 -- Association entre ARTISTE et CONCERT
 -- ============================================================
 
