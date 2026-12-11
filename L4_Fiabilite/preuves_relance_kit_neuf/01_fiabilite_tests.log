@@ -1,0 +1,88 @@
+
+PL/SQL procedure successfully completed.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+Type created.
+
+
+Type created.
+
+
+Table created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Package created.
+
+
+Package body created.
+
+--- Tests L4 ---
+OK      T1 forfait Nord + Sud accepté : 2 billets, billet de tête 1000000
+OK      T2 journal d'audit : les 2 insertions sont tracées
+OK      T3 sur-réservation -> refus attendu : ORA-20002: Sur-réservation refusée : concert 900002, 5 place(s) demandée(s), 4 restante(s) sur 5.
+OK      T4 tout ou rien : concert 900001 toujours à 2 places (le billet du forfait refusé a été annulé)
+OK      T5 réactivation d'un billet annulé -> refus attendu : ORA-20010: Billet 1000000 annulé : il ne peut pas être réactivé. Un nouvel achat doit passer par PKG_FORFAIT.
+ORA-06512: at "FESTIVAL.TRG_BILLET_TRANSITION", line 3
+ORA-04088: error during
+execution of trigger 'FESTIVAL.TRG_BILLET_TRANSITION'
+OK      T6 ajout de places hors du package -> refus attendu : ORA-20012: Billet 1000001 payé : ajout de places ou changement de concert interdits hors de PKG_FORFAIT (contrôle de capacité).
+ORA-06512: at "FESTIVAL.TRG_BILLET_TRANSITION", line
+10
+ORA-04088: error during execution of trigger 'FESTIVAL.TRG_BILLET_TRANSITION'
+OK      T7 date après le début du concert -> refus attendu : ORA-20011: Billet 1000003 refusé : date 01/01/2028 00:00 postérieure au début du concert 900001 (20/06/2027 20:00)
+ORA-06512: at "FESTIVAL.TRG_BILLET_DATE", line 9
+ORA-04088: error during
+execution of trigger 'FESTIVAL.TRG_BILLET_DATE'
+OK	T8 concert inexistant -> refus attendu : ORA-20003: Concert inexistant : 999999.
+OK      T9 concert déjà commencé -> refus attendu : ORA-20004: Concert 1 déjà commencé le 02/05/2026 20:00 : vente fermée.
+OK	T10 spectateur inexistant -> refus attendu : ORA-20006: Spectateur inexistant : 999999.
+OK      T11 journal d'audit : 3 lignes (2 INSERT, 1 UPDATE), rien pour le forfait refusé
+--- Fin des tests : ROLLBACK, aucune donnée de test conservée ---
+
+PL/SQL procedure successfully completed.
+
+
+OBJECT_TYPE		OBJECT_NAME															 STATUS
+----------------------- -------------------------------------------------------------------------------------------------------------------------------- -------
+PACKAGE 		PKG_FORFAIT															 VALID
+PACKAGE BODY		PKG_FORFAIT															 VALID
+SEQUENCE		SEQ_BILLET															 VALID
+TABLE			AUDIT_BILLET															 VALID
+TRIGGER 		TRG_BILLET_AUDIT														 VALID
+TRIGGER 		TRG_BILLET_DATE 														 VALID
+TRIGGER 		TRG_BILLET_TRANSITION														 VALID
+TYPE			T_FORFAIT															 VALID
+TYPE			T_LIGNE_FORFAIT 														 VALID
+
+9 rows selected.
+

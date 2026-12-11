@@ -1,0 +1,142 @@
+
+Session altered.
+
+
+Session altered.
+
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+Table created.
+
+
+7 rows created.
+
+
+4 rows created.
+
+
+Table created.
+
+
+90 rows created.
+
+
+21872 rows created.
+
+
+21872 rows created.
+
+
+0 rows created.
+
+
+816 rows created.
+
+
+Table created.
+
+
+1420 rows created.
+
+
+384542 rows created.
+
+
+8079 rows merged.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+TABLE_CIBLE	      LIGNES_CSV LIGNES_CHARGEES
+--------------------- ---------- ---------------
+SCENE			       4	       4
+PERSONNE / SPECTATEUR	   21962	   21872
+CONCERT 		     816	     816
+BILLET			  385149	  384542
+
+
+TABLE_SOURCE		       MOTIF												    TRAITEMENT		     NOMBRE
+------------------------------ ---------------------------------------------------------------------------------------------------- -------------------- ----------
+BILLET                         usager fusionné                                                                                      CORRIGEE                    813
+BILLET			       ressource inexistante										    REJETEE			400
+BILLET                         date après le début du concert                                                                       REJETEE                      96
+BILLET                         montant négatif                                                                                      REJETEE                      64
+BILLET                         opération en double                                                                                  REJETEE                      47
+SCENE                          rôle mal saisi (casse)                                                                               CORRIGEE                      4
+SCENE                          nom non conforme au modèle                                                                           CORRIGEE                      3
+SPECTATEUR                     personne en double (même e-mail)                                                                     FUSIONNEE                    90
+
+8 rows selected.
+
+
+  ID_SCENE ID_CONCERT DEBUT									   CHEVAUCHE DEBUT_2
+---------- ---------- --------------------------------------------------------------------------- ---------- ---------------------------------------------------------------------------
+	 2	  608 2025-02-05 17:45:00								 707 2025-02-05 18:15:00
+	 2	  124 2025-02-23 15:00:00								 223 2025-02-23 15:15:00
+	 2	  668 2025-08-23 09:00:00								 677 2025-08-23 10:15:00
+	 2	  474 2025-09-06 13:30:00								 250 2025-09-06 15:15:00
+	 2	  373 2025-12-18 13:45:00								 192 2025-12-18 14:15:00
+	 2	  206 2026-03-18 15:45:00								 209 2026-03-18 15:45:00
+	 2	  374 2026-09-01 10:00:00								 646 2026-09-01 11:30:00
+	 3	  171 2025-01-05 09:15:00								 444 2025-01-05 11:00:00
+	 3	  806 2025-01-22 20:15:00								 726 2025-01-22 20:30:00
+	 3	  506 2025-03-03 16:15:00								 175 2025-03-03 16:30:00
+	 3	    2 2025-03-11 20:30:00								 259 2025-03-11 21:15:00
+	 3	  496 2025-08-12 12:30:00								 436 2025-08-12 14:00:00
+	 3	  189 2026-07-11 08:15:00								 533 2026-07-11 08:15:00
+	 3	  561 2026-08-03 15:30:00								 451 2026-08-03 16:00:00
+	 3	  245 2026-08-28 10:15:00								 208 2026-08-28 11:45:00
+	 4	  639 2025-01-12 20:15:00								 737 2025-01-12 21:15:00
+	 4	  528 2025-05-29 11:15:00								 541 2025-05-29 11:30:00
+	 4	  569 2026-07-09 19:00:00								 591 2026-07-09 19:00:00
+
+18 rows selected.
+

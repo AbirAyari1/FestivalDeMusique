@@ -1,0 +1,39 @@
+
+PL/SQL procedure successfully completed.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+USERNAME															 ACCOUNT_STATUS
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------
+CENTRAL_USER															 OPEN
+DONNEES_USER															 OPEN
+EST_USER															 OPEN
+NORD_USER															 OPEN
+SUD_USER															 OPEN
+

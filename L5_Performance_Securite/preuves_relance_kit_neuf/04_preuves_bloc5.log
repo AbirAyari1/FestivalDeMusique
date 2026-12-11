@@ -1,0 +1,31 @@
+
+PL/SQL procedure successfully completed.
+
+
+DBUSERNAME															 ACTION_NAME
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------------------------------------------------
+OBJECT_NAME															 RETURN_CODE HEURE	    REQUETE
+-------------------------------------------------------------------------------------------------------------------------------- ----------- -------------- --------------------------------------------------------------------------------
+CONSULTANT															 SELECT
+SPECTATEUR																2004 11/12 17:39:04 SELECT email, telephone FROM FESTIVAL.SPECTATEUR FETCH FIRST
+																			     1 ROWS ONLY
+
+SITE_NORD															 SELECT
+SPECTATEUR																   0 11/12 17:39:04 SELECT id_personne, email, telephone, id_scene
+																			    FROM FESTIVAL.SPECTATEUR
+																			    WHERE id
+
+SITE_NORD															 SELECT
+SPECTATEUR																   0 11/12 17:39:04 SELECT COUNT(*) AS spectateurs_visibles FROM FESTIVAL.SPECTA
+																			    TEUR
+
+SITE_SUD															 SELECT
+SPECTATEUR																   0 11/12 17:39:05 SELECT id_personne, email, telephone, id_scene
+																			    FROM FESTIVAL.SPECTATEUR
+																			    WHERE id
+
+SITE_SUD															 SELECT
+SPECTATEUR																   0 11/12 17:39:05 SELECT COUNT(*) AS spectateurs_visibles FROM FESTIVAL.SPECTA
+																			    TEUR
+
+

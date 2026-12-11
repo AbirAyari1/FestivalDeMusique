@@ -28,9 +28,9 @@ Un forfait réunit 2 à 4 billets sur des concerts de scènes différentes. Il d
 
 ## 4. Mesures
 
-- **Anomalie reproduite** (`L4_Fiabilite/02_session_A.sql` et `03_session_B.sql`, concert de test 900001 de 10 places) : avec `acheter_forfait_sans_verrou`, A et B achètent chacun 6 places. **12 places sont vendues pour 10.** Avec `acheter_forfait`, B reste bloquée sur le verrou de la ligne CONCERT jusqu'au `COMMIT` de A, puis reçoit **ORA-20002 (sur-réservation)**. → captures en annexe.
-- **Tout ou rien** : les 11 tests automatiques de `01_fiabilite.sql` (section 7) affichent OK ou ECHEC **[joindre la capture de la sortie]**. T3 : un forfait qui dépasse la jauge du concert 900002 est refusé (-20002). T4 : le billet du même forfait sur le concert 900001 a bien été annulé, et le concert reste à 2 places. T11 : rien n'est écrit dans le journal d'audit pour le forfait refusé.
-- **Coût du recomptage** : la requête R3 de L5 (`places_restantes`) ne lit plus la table BILLET grâce à l'index couvrant `(id_concert, statut, nb_places)`. → blocs lus avant et après : **[à reporter depuis la capture de L5]**.
+- **Anomalie reproduite** (`L4_Fiabilite/02_session_A.sql` et `03_session_B.sql`, concert de test 900001 de 10 places ; relance du 11/12/2026 dans `L4_Fiabilite/preuves_relance_kit_neuf/`) : avec `acheter_forfait_sans_verrou`, B voit encore 10 places restantes, et **12 places sont vendues pour 10**. Avec `acheter_forfait`, `v$session` montre B en attente `enq: TX - row lock contention`, bloquée par A. Au `COMMIT` de A, B reçoit **ORA-20002 : 6 place(s) demandée(s), 4 restante(s) sur 10**.
+- **Tout ou rien** : les 11 tests automatiques de `01_fiabilite.sql` affichent tous OK sur un kit neuf. T3 : un forfait qui dépasse la jauge du concert 900002 est refusé (-20002). T4 : le billet du même forfait sur le concert 900001 a bien été annulé, et le concert reste à 2 places. T11 : rien n'est écrit dans le journal d'audit pour le forfait refusé.
+- **Coût du recomptage** : la requête R3 de L5 (`places_restantes`) ne lit plus la table BILLET grâce à l'index couvrant `(id_concert, statut, nb_places)`. Les blocs lus passent de **396 à 4** par appel (Buffers de `DBMS_XPLAN`).
 - **Indisponibilité d'un site** (L6, `04_panne_reprise_oracle.sql`) : le compte NORD_USER verrouillé renvoie **ORA-28000**. Avec l'option B, tout forfait qui touche la scène Nord échouerait.
 - **Données sources** : C7 = 30 concerts déjà en sur-réservation. Ces lignes sont conservées et tracées, pas corrigées (README, partie 4).
 

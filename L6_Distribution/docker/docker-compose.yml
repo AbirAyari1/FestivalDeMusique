@@ -1,0 +1,47 @@
+# L6 / L7 - cluster MongoDB shardé (1 serveur de configuration, 3 shards,
+# 1 routeur mongos) et Redis pour L7.
+#   docker compose up -d
+#   docker compose run --rm init        (une fois : replica sets + shards)
+#   docker compose run --rm import      (import de spectateurs_festival.csv)
+#   docker exec -i mongos mongosh < ../scripts/05_sharding_mongodb.js
+# Le routeur est publié sur le port 27022 : c'est aussi la base des
+# scripts Python de L7 (mongodb://localhost:27022/).
+services:
+  configsvr1:
+    image: mongo:8.0
+    container_name: configsvr1
+    command: mongod --configsvr --replSet configrs --port 27017 --bind_ip_all
+  shard1a:
+    image: mongo:8.0
+    container_name: shard1a
+    command: mongod --shardsvr --replSet shard1-rs --port 27018 --bind_ip_all
+  shard2a:
+    image: mongo:8.0
+    container_name: shard2a
+    command: mongod --shardsvr --replSet shard2-rs --port 27019 --bind_ip_all
+  shard3a:
+    image: mongo:8.0
+    container_name: shard3a
+    command: mongod --shardsvr --replSet shard3-rs --port 27020 --bind_ip_all
+  mongos:
+    image: mongo:8.0
+    container_name: mongos
+    command: mongos --configdb configrs/configsvr1:27017 --port 27017 --bind_ip_all
+    ports: ["27022:27017"]
+    depends_on: [configsvr1, shard1a, shard2a, shard3a]
+  init:
+    image: mongo:8.0
+    profiles: ["outils"]
+    volumes: ["./init_cluster.sh:/init_cluster.sh:ro"]
+    entrypoint: ["bash", "/init_cluster.sh"]
+  import:
+    image: mongo:8.0
+    profiles: ["outils"]
+    volumes: ["../spectateurs_festival.csv:/data/spectateurs_festival.csv:ro"]
+    entrypoint: ["mongoimport", "--host", "mongos", "--port", "27017",
+                 "--db", "festival", "--collection", "spectateurs", "--drop",
+                 "--type", "csv", "--headerline", "--file", "/data/spectateurs_festival.csv"]
+  redis:
+    image: redis:7
+    container_name: redis
+    ports: ["6379:6379"]

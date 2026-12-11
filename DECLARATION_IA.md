@@ -1,29 +1,36 @@
 # Déclaration d'usage de l'IA générative — Groupe 04
 
-> **Ébauche à compléter par l'équipe.** Le sujet demande une page avec : les outils utilisés, pour quoi faire, ce qui a été gardé et corrigé, et **au moins un cas où l'IA s'est trompée, avec la façon dont vous l'avez détecté**. Seuls les membres savent ce qui s'est réellement passé : complétez les champs **[à compléter]**. N'inventez pas de cas.
+## 1. Outils utilisés et usages
 
-## 1. Outils utilisés
+- **Pendant le développement (octobre à décembre 2026)**, comme le déclarait déjà notre README : aide à la compréhension de notions SQL et Oracle, aide au diagnostic d'erreurs d'exécution, clarification des méthodes de chargement et de normalisation, reformulation de la documentation. L'outil identifiable dans le dépôt est **Claude (Anthropic)**, qui a aidé à recaler le livrable L4 sur `main` (commit du 06/12, mention `Co-Authored-By: Claude`).
+- **Pour la finalisation (11/12/2026)**, **Claude (Anthropic)** a servi à relire le rendu par rapport au sujet, à relancer tous les scripts sur un kit neuf, à rédiger les ADR et à mettre en forme le rapport (détail en partie 3).
 
-| Outil | Qui | Pour quoi faire |
-|---|---|---|
-| Claude (Anthropic), visible dans l'historique Git (correctif L4 recalé, `Co-Authored-By: Claude`) | [à compléter] | Recalage du L4 sur `main`, rédaction de commentaires et du README [à vérifier] |
-| Claude, dans ce projet (11/12/2026) | Abir | Relecture du rendu par rapport au sujet, ébauche des ADR-01 et ADR-02, ébauche de ce journal et de cette déclaration, mise en forme du rapport |
-| [autre outil : ChatGPT, Copilot… ?] | [à compléter] | [à compléter] |
+## 2. Ce qui vient de l'équipe
 
-## 2. Ce que nous avons gardé
+L'historique Git (26/10 → 11/12/2026, quatre auteurs) en témoigne :
 
-- [à compléter : par exemple la structure des tables STG en texte, la forme des fonctions f_int, f_num et f_date…]
+- **le modèle** (règles de gestion, MCD, MLD, script avec contraintes nommées) ;
+- **le chargement** et le traitement des défauts des CSV, les valeurs **C1 à C9** avec leur double vérification sur les CSV, et les 10 requêtes métier ;
+- **la normalisation** (fichier à plat, dépendances, 3NF, dénormalisations) ;
+- **la fiabilité** (`PKG_FORFAIT`, triggers, scénario de concurrence en deux sessions) ;
+- **la performance et la sécurité** (index, vue matérialisée, rôles, VPD, masquage, audit) ;
+- **la distribution** (fragmentation, liens, vues globales, panne et reprise, sharding MongoDB) et **le NoSQL** (MongoDB, Redis, comparaison des 5 moteurs).
 
-## 3. Ce que nous avons corrigé ou refusé
+Les choix de conception sont aussi ceux de l'équipe : le verrou par concert, la clé de sharding `{SITE, ID_PERSONNE}`, l'index couvrant de R1.
 
-- [à compléter : une proposition de l'IA modifiée, et pourquoi]
+## 3. Ce que l'IA a produit à partir de ces résultats (11/12/2026)
 
-## 4. Au moins un cas où l'IA s'est trompée
+- **Les textes des ADR-01 et ADR-02**, à partir des décisions et des mesures de l'équipe. Ils sont complétés par des mesures calculées sur nos fichiers : 9 achats par minute au plus sur un concert le jour du pic, 6,3 % d'opérations hors du site du spectateur, routage SINGLE_SHARD ou SHARD_MERGE, documents orphelins.
+- **La mise en forme du rapport** (tableaux par livrable), ce journal complété et cette déclaration.
+- **La relance complète sur un kit neuf.** Elle a fait apparaître trois manques, corrigés : le script de création du schéma festival, celui des comptes de L6 (avec les droits `EXEMPT REDACTION POLICY` et la lecture pour la copie de secours) et le fichier docker compose du cluster MongoDB. Elle a aussi fourni la mesure des blocs lus de L5.
+- **Le bonus objet-relationnel** (`Bonus_Objet/`).
 
-- **Ce que l'IA a proposé :** [à compléter]
-- **Comment nous l'avons détecté :** [à compléter, par exemple une valeur de contrôle différente du second calcul fait sur les CSV, une erreur ORA à l'exécution ou un plan d'exécution inattendu]
-- **Ce que nous avons fait :** [à compléter]
+## 4. Ce que nous avons vérifié, gardé ou corrigé
 
-## 5. Ce que l'IA n'a pas fait
+Chaque chiffre des ADR et du rapport a été recalculé sur notre base. Les valeurs C1 à C9 de la relance sont identiques à celles du README. Les journaux d'exécution sont dans les dossiers `preuves_relance_kit_neuf/`.
 
-Les valeurs de contrôle C1 à C9, les mesures (blocs lus, répartitions, erreurs) et les captures viennent de l'exécution de nos scripts sur nos données. Les chiffres cités dans les ADR ont été recalculés à partir de nos fichiers.
+## 5. Cas où l'IA s'est trompée
+
+1. **Schéma entité-association déclaré absent.** Lors de la relecture, l'IA a affirmé que le schéma E/A manquait dans `Projet.docx`. Sa conversion du document en texte brut ne montre pas les images. Le rendu du document en PDF a montré que le schéma était bien présent. L'affirmation a été retirée.
+2. **Résultat de test affirmé sans exécution.** Dans une première version de l'ADR-01, l'IA écrivait que les 11 tests de L4 étaient « tous OK » alors qu'ils n'avaient pas encore été lancés. Une relecture l'a repéré. La phrase a été remplacée, puis rétablie seulement après la relance : 11 tests sur 11 OK, journal dans `L4_Fiabilite/preuves_relance_kit_neuf/`.
+3. **Mise en page du rapport.** La première version générée reprenait les styles de notre document : les tableaux s'affichaient comme une liste de lignes, sur 29 pages. Le rendu en PDF l'a montré, et le rapport a été régénéré (12 pages).

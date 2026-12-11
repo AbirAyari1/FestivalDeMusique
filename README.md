@@ -30,6 +30,7 @@ Chaque script s'exécute dans SQL Developer avec F5 (« Exécuter le script »),
 dans un même schéma (nous avons utilisé un utilisateur dédié, festival,
 sur la PDB FREEPDB1 du kit).
 
+  0) L1_Modele/00_creation_utilisateur.sql   (SYSTEM, une fois sur un kit neuf)
   1) L1_Modele/01_creation_tables.sql
   2) L2_Chargement/M1.2_01_Staging.sql
   3) Import des CSV : dans le panneau Connexions > Tables (actualiser),
@@ -60,20 +61,31 @@ Suite (L3 à L7) :
      L5_Performance_Securite/03_securite_system.sql connexion SYSTEM
      L5_Performance_Securite/04_preuves.sql         un bloc par compte
        (consultant, site_nord, site_sud, site_est)
- 10) L6_Distribution/scripts/ dans l'ordre 01 à 06, avec la connexion
-     indiquée en tête de chaque étape (festival, NORD_USER, SUD_USER,
-     EST_USER, CENTRAL_USER, DONNEES_USER). 05 est un script mongosh, à
-     lancer sur le routeur mongos du cluster shardé, après l'import de
-     L6_Distribution/spectateurs_festival.csv dans festival.spectateurs.
-     ⚠ À compléter : le script de création des comptes NORD_USER,
-     SUD_USER, EST_USER, CENTRAL_USER et DONNEES_USER, et le fichier
-     docker compose du cluster MongoDB (absents du dépôt).
+ 10) L6_Distribution :
+       scripts/00_creation_comptes.sql   SYSTEM (comptes des sites, du
+                                         siège et du secours)
+       scripts/01 à 04 puis 06            connexion indiquée en tête de
+                                         chaque étape (festival, NORD_USER,
+                                         SUD_USER, EST_USER, CENTRAL_USER,
+                                         DONNEES_USER). Panne : ALTER USER
+                                         nord_user ACCOUNT LOCK en SYSTEM.
+       docker/docker-compose.yml         cluster MongoDB shardé + Redis :
+         cd L6_Distribution/docker
+         docker compose up -d
+         docker compose run --rm init
+         docker compose run --rm import
+         docker exec -i mongos mongosh < ../scripts/05_sharding_mongodb.js
  11) L7_NoSQL/scripts/ (Python 3, paquets pymongo et redis), lancés
      depuis la racine du dépôt :
        01_import_mongodb.py, 03_index_mongodb.py, 02_requetes_mongodb.py
        (MongoDB sur localhost:27022)
        01_import_redis.py, 02_requetes_redis.py (Redis sur localhost:6379)
- 12) L8_ADR/ : ADR-01 et ADR-02 (lecture seule)
+ 12) Bonus_Objet/01_types_objet_heritage.sql   connexion festival
+ 13) L8_ADR/ : ADR-01 et ADR-02 (lecture seule)
+
+Les journaux d'une relance complète sur un kit neuf (Oracle AI Database
+26ai Free 23.26.4, 11/12/2026) sont dans les dossiers
+preuves_relance_kit_neuf/ de L2, L4, L5 et L6, et Bonus_Objet/preuves/.
 
 Journal de bord : JOURNAL_DE_BORD.md · Déclaration IA : DECLARATION_IA.md
 
@@ -229,17 +241,4 @@ chiffres.
 
 10. DÉCLARATION RELATIVE À L'UTILISATION DE L'INTELLIGENCE ARTIFICIELLE
 ---------------------------------------------------------------------
-
-Dans le cadre de ce projet, des outils d'intelligence artificielle générative ont été utilisés comme outils d'assistance au développement.
-
-Leur utilisation a notamment pu concerner :
-- L'aide à la compréhension de certaines notions SQL et Oracle.
-- L'assistance à la rédaction, à la reformulation et à la structuration de la documentation.
-- L'aide à l'identification et à la résolution de certaines erreurs rencontrées lors du développement et de l'exécution des scripts SQL.
-- La clarification de certaines méthodes de chargement, de normalisation et de contrôle des données.
-
-Les propositions générées par ces outils ont été analysées, adaptées et vérifiées par les membres du groupe. Les scripts SQL ont été exécutés dans Oracle SQL Developer et les résultats ont fait l'objet de contrôles, notamment par comparaison avec un calcul indépendant effectué directement à partir des fichiers CSV.
-
-L'intelligence artificielle a constitué un outil d'assistance et non un substitut au travail de conception, de développement, de vérification et de validation réalisé par les membres du groupe.
-
-Les membres du groupe restent responsables du contenu final, des choix techniques et des résultats présentés dans ce projet.
+Voir DECLARATION_IA.md.

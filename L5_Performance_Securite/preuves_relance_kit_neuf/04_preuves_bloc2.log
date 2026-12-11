@@ -1,0 +1,51 @@
+
+SCENE												     BILLETS_PAYES	   CA
+---------------------------------------------------------------------------------------------------- ------------- ----------
+Scène Est                                                                                                    86893   12372109
+Scène Nord                                                                                                  159776   23131964
+Scène Sud                                                                                                   108254   15764414
+
+
+COLUMN_NAME
+--------------------------------------------------------------------------------------------------------------------------------
+ID_BILLET
+DATE_BILLET
+NB_PLACES
+MONTANT
+STATUT
+ID_BILLET_GROUPE
+ID_SPECTATEUR
+ID_CONCERT
+CONCERT
+CATEGORIE
+DEBUT
+SCENE
+
+12 rows selected.
+
+SELECT COUNT(*) FROM FESTIVAL.BILLET
+                              *
+ERROR at line 1:
+ORA-00942: table or view "FESTIVAL"."BILLET" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+SELECT email, telephone FROM FESTIVAL.SPECTATEUR FETCH FIRST 1 ROWS ONLY
+                                      *
+ERROR at line 1:
+ORA-00942: table or view "FESTIVAL"."SPECTATEUR" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+SELECT nom, prenom FROM FESTIVAL.PERSONNE FETCH FIRST 1 ROWS ONLY
+                                 *
+ERROR at line 1:
+ORA-00942: table or view "FESTIVAL"."PERSONNE" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+ROLE
+--------------------------------------------------------------------------------------------------------------------------------
+ROLE_CONSULTATION
+
