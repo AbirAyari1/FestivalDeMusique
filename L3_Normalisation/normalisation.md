@@ -20,7 +20,8 @@ Fichier : `operations_a_plat.zip` (385 149 lignes, 22 colonnes), produit par `cr
 ## Dépendances fonctionnelles du fichier des opérations « à plat »
 
 - id_billet -> date_billet, nb_places, montant, statut, id_groupe, id_spectateur, id_concert
-- id_spectateur -> nom, prenom, email, téléphone, ville, date_inscription, id_scene_spectateur
+- id_spectateur -> nom, prenom, email, telephone, date_inscription, id_scene_spectateur
+- id_scene_spectateur -> ville (la ville du spectateur est celle de sa scène de rattachement : vérifié sur les 21 962 lignes de spectateurs.csv)
 - id_concert -> libelle, categorie, debut, duree_minutes, capacite, prix_unitaire, id_scene_concert
 
 ## Décomposition en 3NF
@@ -31,16 +32,20 @@ Fichier : `operations_a_plat.zip` (385 149 lignes, 22 colonnes), produit par `cr
 
 **3NF** : La table OPERATIONS est bien en 2NF. Pour que cette table soit en 3NF, tout attribut non-clé ne doit dépendre d'un autre attribut non-clé. Or, ici on a :
 
-- id_spectateur -> nom, prenom, email, téléphone, ville, date_inscription, id_scene_spectateur
+- id_spectateur -> nom, prenom, email, telephone, date_inscription, id_scene_spectateur
+- id_scene_spectateur -> ville
 - id_concert -> libelle, categorie, debut, duree_minutes, capacite, prix_unitaire, id_scene_concert
 
-Par conséquent, il existe des dépendances transitives car id_billet détermine les attributs id_spectateur et id_concert. Pour décomposer la table OPERATIONS en 3NF, il faut créer les tables BILLET, SPECTATEUR et CONCERT.
+Par conséquent, il existe des dépendances transitives : id_billet détermine id_spectateur, qui détermine id_scene_spectateur, qui détermine ville (id_billet -> id_spectateur -> id_scene_spectateur -> ville), et id_billet détermine id_concert, qui détermine les caractéristiques du concert. Pour décomposer la table OPERATIONS en 3NF, il faut créer les tables BILLET, SPECTATEUR, CONCERT et SCENE.
+
+La ville n'est pas une caractéristique du spectateur, mais de la scène où il est rattaché : deux spectateurs rattachés à la même scène ont la même ville. Elle est donc conservée dans SCENE, et non dans SPECTATEUR.
 
 On obtient alors les nouvelles tables suivantes :
 
 - BILLET (id_billet, date_billet, nb_places, montant, statut, id_groupe, #id_spectateur, #id_concert)
-- SPECTATEUR (id_spectateur, nom, prenom, email, telephone, ville, date_inscription, #id_scene_spectateur)
+- SPECTATEUR (id_spectateur, nom, prenom, email, telephone, date_inscription, #id_scene_spectateur)
 - CONCERT (id_concert, libelle, categorie, debut, duree_minutes, capacite, prix_unitaire, #id_scene_concert)
+- SCENE (id_scene, nom, ville, role)
 
 ## Dénormalisation assumée et justifiée
 
