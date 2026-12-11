@@ -2,8 +2,6 @@
 
 **Statut :** accepté le 11/12/2026 (L6 : fragmentation Oracle et sharding MongoDB).
 
-> ⚠️ **À compléter par l'équipe : la contrainte imposée du groupe 04.** Indiquez-la ici, avec son effet sur le choix de la clé de répartition. Si elle porte sur la localisation des données personnelles, elle justifie directement l'option B face à l'option C.
-
 ## 1. Contexte
 
 Le festival compte un siège sans concert et trois scènes. Il faut décider où vit chaque donnée, pour que chaque site travaille sur ses données locales et que le siège garde une vue globale. Les volumes mesurés sont déséquilibrés :

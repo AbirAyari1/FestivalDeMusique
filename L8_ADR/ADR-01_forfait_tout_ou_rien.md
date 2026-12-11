@@ -2,8 +2,6 @@
 
 **Statut :** accepté le 01/11/2026 (package `PKG_FORFAIT`, L4).
 
-> ⚠️ **À compléter par l'équipe : la contrainte imposée du groupe 04.** Indiquez-la ici avec son numéro, puis son effet sur les options (rubrique 2) et sur la décision (rubrique 5). C'est le point n° 2 de la grille.
-
 ## 1. Contexte
 
 Un forfait réunit 2 à 4 billets sur des concerts de scènes différentes. Il doit être enregistré en entier ou pas du tout, et il ne doit jamais vendre plus de places que la jauge (règles de gestion 7 et 14). Nos données comptent **2 712 opérations groupées** (924 de 2 billets, 910 de 3 billets, 878 de 4 billets, soit 8 090 billets). Parmi elles, **1 908 engagent au moins deux sites (C8)**. La mise en vente concentre la charge : **15 661 opérations le 18/03/2026 (C4)**, soit 4,07 % de toutes les opérations valides en une seule journée (Q10). Ce jour-là, on compte jusqu'à 693 opérations par heure, et jusqu'à 9 achats dans la même minute sur un même concert (concert 82, 19 h 30). Les données sources contiennent déjà **30 concerts en sur-réservation (C7)**, de 1 à 3 places chacun : sans protection, l'erreur se produit réellement.
