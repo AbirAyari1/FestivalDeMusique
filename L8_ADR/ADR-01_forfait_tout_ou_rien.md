@@ -51,7 +51,7 @@ Nous choisissons **A** : un forfait doit rester exact même en plein pic, et le 
 
 - **Données personnelles concernées** : l'identifiant du spectateur, ses concerts, ses dates d'achat, ses montants et son statut. `AUDIT_BILLET` garde aussi le compte et la session.
 - **Minimisation (qui voit quoi)** : le package ne manipule que des identifiants. Les analystes passent par `V_BILLETS_CONSULT`, sans nom, e-mail ni téléphone. Les gestionnaires de site ne voient que leur scène (VPD), avec l'e-mail et le téléphone masqués (Data Redaction, L5).
-- **Durée de conservation** : les billets sont des pièces comptables, conservées 10 ans (article L123-22 du Code de commerce). Le journal d'audit est purgé après **[durée à fixer par l'équipe, par exemple 1 an]** par une tâche planifiée `DELETE … WHERE date_action < …`.
+- **Durée de conservation** : les billets sont des pièces comptables, conservées 10 ans (article L123-22 du Code de commerce). Le journal d'audit est purgé après **1 an** par une tâche planifiée `DELETE … WHERE date_action < …`.
 - **Effacement** : pour un spectateur qui exerce son droit, on supprime ou on anonymise PERSONNE et SPECTATEUR. Les billets sont gardés sous un identifiant anonymisé, pour la comptabilité. L'effacement concerne aussi les fragments de L6 (copies CTAS par site, à traiter dans chaque schéma) et la collection MongoDB `spectateurs`. Dans les sauvegardes, la donnée disparaît à leur rotation, avec un délai à inscrire au registre des traitements.
 - **Localisation et transferts** : une base unique, hébergée dans l'Union européenne, sans transfert hors UE. Les connexions client sont chiffrées en transit, et les données sont chiffrées au repos (TDE en production).
 
