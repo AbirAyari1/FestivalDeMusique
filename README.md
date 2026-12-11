@@ -44,6 +44,39 @@ sur la PDB FREEPDB1 du kit).
   5) L2_Chargement/M1.2_03_Controle.sql
   6) L2_Chargement/M1.2_04_jeu_de_donnees_extra.sql (facultatif)
 
+Suite (L3 à L7) :
+
+  7) L3_Normalisation/creation_fichier_operations_a_plat.py
+     (le résultat est déjà fourni dans operations_a_plat.zip)
+  8) L4_Fiabilite/01_fiabilite.sql            connexion festival
+     puis 02_session_A.sql et 03_session_B.sql dans deux sessions
+     non partagées (Ctrl+Maj+N), en suivant les étapes A1/B1…
+     Étape A6 : une fois, en SYSTEM :
+       GRANT SELECT ON v_$session TO festival;
+  9) L5_Performance_Securite/00_droits_system.sql   connexion SYSTEM
+     L5_Performance_Securite/01_performance.sql     connexion festival
+       (SERVEROUTPUT à OFF pour les plans)
+     L5_Performance_Securite/02_securite_objets.sql connexion festival
+     L5_Performance_Securite/03_securite_system.sql connexion SYSTEM
+     L5_Performance_Securite/04_preuves.sql         un bloc par compte
+       (consultant, site_nord, site_sud, site_est)
+ 10) L6_Distribution/scripts/ dans l'ordre 01 à 06, avec la connexion
+     indiquée en tête de chaque étape (festival, NORD_USER, SUD_USER,
+     EST_USER, CENTRAL_USER, DONNEES_USER). 05 est un script mongosh, à
+     lancer sur le routeur mongos du cluster shardé, après l'import de
+     L6_Distribution/spectateurs_festival.csv dans festival.spectateurs.
+     ⚠ À compléter : le script de création des comptes NORD_USER,
+     SUD_USER, EST_USER, CENTRAL_USER et DONNEES_USER, et le fichier
+     docker compose du cluster MongoDB (absents du dépôt).
+ 11) L7_NoSQL/scripts/ (Python 3, paquets pymongo et redis), lancés
+     depuis la racine du dépôt :
+       01_import_mongodb.py, 03_index_mongodb.py, 02_requetes_mongodb.py
+       (MongoDB sur localhost:27022)
+       01_import_redis.py, 02_requetes_redis.py (Redis sur localhost:6379)
+ 12) L8_ADR/ : ADR-01 et ADR-02 (lecture seule)
+
+Journal de bord : JOURNAL_DE_BORD.md · Déclaration IA : DECLARATION_IA.md
+
 Tous les scripts sont ré-exécutables : 01 supprime les tables existantes,
 02 et 04 vident d'abord les données qu'ils chargent. 02 vide aussi JOUER :
 relancer 04 après chaque exécution de 02.
