@@ -1,0 +1,30 @@
+L6 - DISTRIBUTION
+LOG 02 - FRAGMENTATION ORACLE
+
+Base : FREEPDB1
+Schema source : FESTIVAL
+
+Fragmentation horizontale par site :
+
+NORD (ID_SCENE = 2)
+- CONCERT : 375 lignes
+- BILLET : 173355 lignes
+- SPECTATEUR : 9993 lignes
+
+SUD (ID_SCENE = 3)
+- CONCERT : 250 lignes
+- BILLET : 117215 lignes
+- SPECTATEUR : 7023 lignes
+
+EST (ID_SCENE = 4)
+- CONCERT : 191 lignes
+- BILLET : 93972 lignes
+- SPECTATEUR : 4856 lignes
+
+Verification :
+- Total CONCERT : 816
+- Total BILLET : 384542
+- Total SPECTATEUR : 21872
+
+Methode utilisee : CREATE TABLE AS SELECT (CTAS).
+Les fragments sont des copies physiques des donnees du schema FESTIVAL.

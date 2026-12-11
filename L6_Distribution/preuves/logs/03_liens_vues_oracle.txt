@@ -1,0 +1,28 @@
+L6 - DISTRIBUTION
+LOG 03 - LIENS DISTANTS ET VUES GLOBALES
+
+Base : FREEPDB1
+Schema central : CENTRAL_USER
+
+Liens distants crees :
+- NORD_LINK
+- SUD_LINK
+- EST_LINK
+- DONNEES_LINK
+
+Vues globales creees :
+- V_CONCERTS
+- V_BILLETS
+- V_SPECTATEURS
+
+Verification des volumes :
+
+V_CONCERTS : 816 lignes
+V_BILLETS : 384542 lignes
+V_SPECTATEURS : 21872 lignes
+
+Les vues utilisent UNION ALL pour regrouper
+les fragments regionaux via les Database Links.
+
+Resultat : les donnees des trois sites sont
+accessibles depuis le schema central.

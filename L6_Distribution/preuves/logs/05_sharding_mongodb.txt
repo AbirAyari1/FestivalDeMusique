@@ -1,0 +1,36 @@
+L6 - DISTRIBUTION
+LOG 05 - SHARDING MONGODB
+
+Base : festival
+Collection : spectateurs
+
+Import :
+- Source : spectateurs_festival.csv
+- Documents importes : 21872
+- Documents rejetes : 0
+
+Configuration :
+- shard1-rs : NordZone
+- shard2-rs : SudZone
+- shard3-rs : EstZone
+
+Cle de sharding :
+{ SITE: 1, ID_PERSONNE: 1 }
+
+Repartition par site :
+- NORD : 9993 documents
+- SUD : 7023 documents
+- EST : 4856 documents
+
+Repartition physique :
+- shard1-rs : 9993 documents possedes
+- shard2-rs : 7023 documents possedes
+- shard3-rs : 4856 documents possedes
+
+Verification finale :
+- Total : 21872 documents
+- Documents orphelins : 0
+- Migration results : 2 Success
+
+Les zones permettent d'orienter les donnees
+vers le shard correspondant au site geographique.

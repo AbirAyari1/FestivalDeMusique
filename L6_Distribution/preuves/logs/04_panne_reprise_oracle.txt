@@ -1,0 +1,36 @@
+L6 - DISTRIBUTION
+LOG 04 - SIMULATION DE PANNE ET REPRISE
+
+Site concerne : NORD
+Schema central : CENTRAL_USER
+
+Sauvegarde :
+- Table : CONCERT_NORD_REPLIQUE
+- Schema : DONNEES_USER
+- Nombre de concerts copies : 375
+
+Procedure :
+- CONSULTER_CONCERTS_NORD
+
+TEST NORMAL :
+- Connexion au site Nord reussie.
+- Nombre de concerts lus : 375.
+
+SIMULATION DE PANNE :
+- Compte NORD_USER verrouille avec ALTER USER.
+- Erreur ORA-28000 : account is locked.
+
+BASCULE :
+- Site Nord indisponible.
+- Lecture de la replique via DONNEES_LINK.
+- Bascule reussie.
+- Concerts lus sur la replique : 375.
+
+REPRISE :
+- Compte NORD_USER deverrouille.
+- Lecture normale retablie.
+- Concerts lus sur Nord : 375.
+
+IMPORTANT :
+La replique utilisee est une copie statique CTAS.
+Elle n'est pas synchronisee automatiquement.

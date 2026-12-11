@@ -1,0 +1,85 @@
+-- ============================================================
+-- ETAPE 1 : CONNEXION FESTIVAL
+-- Accorder les droits de lecture aux schemas regionaux
+-- ============================================================
+
+GRANT SELECT ON CONCERT TO NORD_USER;
+GRANT SELECT ON CONCERT TO SUD_USER;
+GRANT SELECT ON CONCERT TO EST_USER;
+
+GRANT SELECT ON BILLET TO NORD_USER;
+GRANT SELECT ON BILLET TO SUD_USER;
+GRANT SELECT ON BILLET TO EST_USER;
+
+GRANT SELECT ON SPECTATEUR TO NORD_USER;
+GRANT SELECT ON SPECTATEUR TO SUD_USER;
+GRANT SELECT ON SPECTATEUR TO EST_USER;
+
+
+-- ============================================================
+-- ETAPE 2 : CONNEXION NORD_USER
+-- Fragmentation du site Nord (ID_SCENE = 2)
+-- ============================================================
+
+CREATE TABLE CONCERT AS
+SELECT *
+FROM FESTIVAL.CONCERT
+WHERE ID_SCENE = 2;
+
+CREATE TABLE BILLET AS
+SELECT B.*
+FROM FESTIVAL.BILLET B
+JOIN FESTIVAL.CONCERT C
+  ON C.ID_CONCERT = B.ID_CONCERT
+WHERE C.ID_SCENE = 2;
+
+CREATE TABLE SPECTATEUR AS
+SELECT *
+FROM FESTIVAL.SPECTATEUR
+WHERE ID_SCENE = 2;
+
+
+-- ============================================================
+-- ETAPE 3 : CONNEXION SUD_USER
+-- Fragmentation du site Sud (ID_SCENE = 3)
+-- ============================================================
+
+CREATE TABLE CONCERT AS
+SELECT *
+FROM FESTIVAL.CONCERT
+WHERE ID_SCENE = 3;
+
+CREATE TABLE BILLET AS
+SELECT B.*
+FROM FESTIVAL.BILLET B
+JOIN FESTIVAL.CONCERT C
+  ON C.ID_CONCERT = B.ID_CONCERT
+WHERE C.ID_SCENE = 3;
+
+CREATE TABLE SPECTATEUR AS
+SELECT *
+FROM FESTIVAL.SPECTATEUR
+WHERE ID_SCENE = 3;
+
+
+-- ============================================================
+-- ETAPE 4 : CONNEXION EST_USER
+-- Fragmentation du site Est (ID_SCENE = 4)
+-- ============================================================
+
+CREATE TABLE CONCERT AS
+SELECT *
+FROM FESTIVAL.CONCERT
+WHERE ID_SCENE = 4;
+
+CREATE TABLE BILLET AS
+SELECT B.*
+FROM FESTIVAL.BILLET B
+JOIN FESTIVAL.CONCERT C
+  ON C.ID_CONCERT = B.ID_CONCERT
+WHERE C.ID_SCENE = 4;
+
+CREATE TABLE SPECTATEUR AS
+SELECT *
+FROM FESTIVAL.SPECTATEUR
+WHERE ID_SCENE = 4;
