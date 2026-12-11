@@ -2,7 +2,7 @@
 
 **Statut :** accepté le 01/11/2026 (package `PKG_FORFAIT`, L4).
 
-> ⚠️ **À compléter par l'équipe : la contrainte imposée du groupe 04.** Indiquez-la ici avec son numéro, puis son effet sur les options (rubrique 2) et sur la décision (rubrique 5). C'est le point n° 2 de la grille.
+**Contrainte imposée :** aucune contrainte particulière n'a été communiquée au groupe 04. Nous retenons celle que le sujet fixe pour l'opération groupée : le forfait multi-scènes est enregistré **en entier ou pas du tout**, et **refuse la sur-réservation** (livrable L4). Elle écarte toute option qui pourrait vendre plus de places que la jauge, même temporairement (option D), et pèse contre une option qui dépend de la disponibilité de chaque site (option B).
 
 ## 1. Contexte
 
