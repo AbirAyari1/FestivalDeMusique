@@ -1,0 +1,219 @@
+[direct: mongos] test> 
+[direct: mongos] test> {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010889, i: 54 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010889, i: 5 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 1 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 1 })
+}
+[direct: mongos] test> {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 2 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 2 })
+}
+[direct: mongos] test> {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 3 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 3 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> | | | | | {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 4 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 4 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> | | | | | {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 5 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 5 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> | | | | | {
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 6 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 6 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> | | | SITE_1_ID_PERSONNE_1
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> | | | {
+  collectionsharded: 'festival.spectateurs',
+  ok: 1,
+  '$clusterTime': {
+    clusterTime: Timestamp({ t: 1797010890, i: 51 }),
+    signature: {
+      hash: Binary.createFromBase64('AAAAAAAAAAAAAAAAAAAAAAAAAAA=', 0),
+      keyId: Long('0')
+    }
+  },
+  operationTime: Timestamp({ t: 1797010890, i: 50 })
+}
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> | | | | | | | | [
+  { _id: 'EST', nombre: 4856 },
+  { _id: 'NORD', nombre: 9993 },
+  { _id: 'SUD', nombre: 7023 }
+]
+[direct: mongos] test> 
+[direct: mongos] test> 
+[direct: mongos] test> shardingVersion
+{ _id: 1, clusterId: ObjectId('6b1c35bf16c7ccae97523fef') }
+---
+shards
+[
+  {
+    _id: 'shard1-rs',
+    host: 'shard1-rs/shard1a:27018',
+    state: 1,
+    topologyTime: Timestamp({ t: 1797010884, i: 10 }),
+    replSetConfigVersion: Long('-1'),
+    tags: [ 'NordZone' ]
+  },
+  {
+    _id: 'shard2-rs',
+    host: 'shard2-rs/shard2a:27019',
+    state: 1,
+    topologyTime: Timestamp({ t: 1797010884, i: 28 }),
+    replSetConfigVersion: Long('-1'),
+    tags: [ 'SudZone' ]
+  },
+  {
+    _id: 'shard3-rs',
+    host: 'shard3-rs/shard3a:27020',
+    state: 1,
+    topologyTime: Timestamp({ t: 1797010884, i: 51 }),
+    replSetConfigVersion: Long('-1'),
+    tags: [ 'EstZone' ]
+  }
+]
+---
+active mongoses
+[ { '8.0.40': 1 } ]
+---
+autosplit
+{ 'Currently enabled': 'yes' }
+---
+balancer
+{
+  'Currently enabled': 'yes',
+  'Currently running': 'no',
+  'Failed balancer rounds in last 5 attempts': 0,
+  'Migration Results for the last 24 hours': 'No recent migrations'
+}
+---
+shardedDataDistribution
+[
+  {
+    ns: 'festival.spectateurs',
+    shards: [
+      {
+        shardName: 'shard1-rs',
+        numOrphanedDocs: 0,
+        numOwnedDocuments: 21872,
+        ownedSizeBytes: 2384048,
+        orphanedSizeBytes: 0
+      }
+    ]
+  }
+]
+---
+databases
+[
+  {
+    database: { _id: 'config', primary: 'config', partitioned: true },
+    collections: {}
+  },
+  {
+    database: {
+      _id: 'festival',
+      primary: 'shard1-rs',
+      version: {
+        uuid: UUID('cad96d43-4cbd-49ec-ac61-3482cfc4429a'),
+        timestamp: Timestamp({ t: 1797010889, i: 2 }),
+        lastMod: 1
+      }
+    },
+    collections: {
+      'festival.spectateurs': {
+        shardKey: { SITE: 1, ID_PERSONNE: 1 },
+        unique: false,
+        balancing: true,
+        allowMigrations: true,
+        chunkMetadata: [ { shard: 'shard1-rs', nChunks: 1 } ],
+        chunks: [
+          { min: { SITE: MinKey(), ID_PERSONNE: MinKey() }, max: { SITE: MaxKey(), ID_PERSONNE: MaxKey() }, 'on shard': 'shard1-rs', 'last modified': Timestamp({ t: 1, i: 0 }) }
+        ],
+        tags: [
+          {
+            tag: 'EstZone',
+            min: { SITE: 'EST', ID_PERSONNE: MinKey() },
+            max: { SITE: 'EST\x00', ID_PERSONNE: MinKey() }
+          },
+          {
+            tag: 'NordZone',
+            min: { SITE: 'NORD', ID_PERSONNE: MinKey() },
+            max: { SITE: 'NORD\x00', ID_PERSONNE: MinKey() }
+          },
+          {
+            tag: 'SudZone',
+            min: { SITE: 'SUD', ID_PERSONNE: MinKey() },
+            max: { SITE: 'SUD\x00', ID_PERSONNE: MinKey() }
+          }
+        ]
+      }
+    }
+  }
+]
+[direct: mongos] test> 

@@ -52,10 +52,10 @@ Le montant d'une opération est une information qui sera consultée fréquemment
 
 Par soucis de simplicité et d'accessibilité de cette donnée, on choisit de conserver cette redondance et donc cette dénormalisation de la table BILLET.
 
-### Deuxième dénormalisation
+### Deuxième dénormalisation : le chiffre d'affaires agrégé
 
-Dans le modèle relationnel de données proposé on observe aussi une redondance au niveau de l'héritage entre la table mère PERSONNE et les tables enfants SPECTATEUR et ARTISTE. En effet, les attributs nom et prenom sont stockés directement dans les tables SPECTATEUR et ARTISTE alors qu'ils pourraient être conservés uniquement dans la table mère PERSONNE. Cette répétition d'information représente donc une dénormalisation qui sera conservée ici.
+Le chiffre d'affaires par site et par catégorie (valeur C5, requête Q8) est recalculé à chaque consultation à partir des 384 542 billets, avec une jointure BILLET, CONCERT et SCENE. On le stocke une seconde fois, déjà agrégé, dans la vue matérialisée MV_CA_SITE_CATEGORIE (L5) : 15 lignes, qui répètent des informations déductibles des tables normalisées. C'est donc une dénormalisation, conservée ici.
 
-L'identité d'un spectateur ou d'un artiste est une information qui sera consultée très fréquemment, notamment pour identifier l'usager lors de la création d'un billet, tout particulièrement pendant le pic de trafic lié à la mise en vente. En supprimant cette redondance, il faudrait alors réaliser systématiquement une jointure entre la table PERSONNE et la table SPECTATEUR (ou ARTISTE) pour connaître simplement le nom et le prénom de l'usager concerné.
+Ce calcul alimente le tableau de bord des ventes, consulté souvent, en particulier pendant la mise en vente (15 661 opérations le 18/03/2026). Mesure sur notre base : 2 131 blocs lus pour le calcul sur les tables, contre 2 blocs avec la vue matérialisée. Oracle l'utilise même pour la requête écrite sur les tables (MAT_VIEW REWRITE ACCESS FULL).
 
-Par soucis de performance en lecture et de rapidité d'accès à ces données lors des fortes charges, on choisit de conserver cette redondance et donc cette dénormalisation des tables enfants SPECTATEUR et ARTISTE.
+Le prix de cette redondance est la fraîcheur : la vue est rafraîchie à la demande (REFRESH COMPLETE ON DEMAND), par exemple chaque nuit, et peut donc avoir quelques heures de retard. Cela convient à un tableau de bord. Ce ne serait pas le cas pour le contrôle de la jauge, qui reste calculé en direct (ADR-01).

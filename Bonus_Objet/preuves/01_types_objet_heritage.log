@@ -1,0 +1,132 @@
+
+PL/SQL procedure successfully completed.
+
+
+Type created.
+
+
+Type body created.
+
+
+Type created.
+
+
+Type body created.
+
+
+Type created.
+
+
+Type body created.
+
+
+Table created.
+
+
+9 rows created.
+
+
+6 rows created.
+
+
+Commit complete.
+
+
+SOUS_TYPE
+------------
+LIBELLE
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+T_ARTISTE
+Artiste Lina Arnaud Quartet (jazz)
+
+T_ARTISTE
+Artiste Hugo Delmas Trio (jazz)
+
+T_ARTISTE
+Artiste Maëlle K. (jazz)
+
+T_ARTISTE
+Artiste Les Noctambules du Canal (jazz)
+
+T_ARTISTE
+Artiste Camille V. (jazz)
+
+T_ARTISTE
+Artiste Big Band Saint-Ferréol (jazz)
+
+T_SPECTATEUR
+Spectateur Eva LEROY (scène 4, inscrit le 06/12/2021)
+
+T_SPECTATEUR
+Spectateur Amine ROUSSEAU (scène 4, inscrit le 05/12/2022)
+
+T_SPECTATEUR
+Spectateur Adam LEROY (scène 2, inscrit le 02/11/2019)
+
+T_SPECTATEUR
+Spectateur Paul CHEN (scène 4, inscrit le 31/01/2022)
+
+T_SPECTATEUR
+Spectateur Lucie GUÉRIN (scène 3, inscrit le 15/01/2021)
+
+T_SPECTATEUR
+Spectateur Julia THOMAS (scène 4, inscrit le 23/09/2020)
+
+T_SPECTATEUR
+Spectateur Amine FAURE (scène 4, inscrit le 26/07/2020)
+
+T_SPECTATEUR
+Spectateur Louis THOMAS (scène 3, inscrit le 23/04/2023)
+
+T_SPECTATEUR
+Spectateur Paul BONNET (scène 4, inscrit le 26/03/2022)
+
+
+15 rows selected.
+
+
+ID_PERSONNE
+-----------
+SPECTATEUR
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DEPENSE_TOTALE
+--------------
+       7285
+Spectateur Paul CHEN (scène 4, inscrit le 31/01/2022)
+	  5648
+
+       8806
+Spectateur Julia THOMAS (scène 4, inscrit le 23/09/2020)
+	  5508
+
+      13092
+Spectateur Paul BONNET (scène 4, inscrit le 26/03/2022)
+	  5388
+
+       6485
+Spectateur Amine ROUSSEAU (scène 4, inscrit le 05/12/2022)
+	  5355
+
+       1788
+Spectateur Eva LEROY (scène 4, inscrit le 06/12/2021)
+	  5275
+
+       8460
+Spectateur Lucie GUÉRIN (scène 3, inscrit le 15/01/2021)
+	  5203
+
+      10501
+Spectateur Amine FAURE (scène 4, inscrit le 26/07/2020)
+	  5197
+
+       6713
+Spectateur Adam LEROY (scène 2, inscrit le 02/11/2019)
+	  5085
+
+      10869
+Spectateur Louis THOMAS (scène 3, inscrit le 23/04/2023)
+	  5022
+
+
+9 rows selected.
+

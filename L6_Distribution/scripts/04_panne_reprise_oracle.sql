@@ -1,4 +1,12 @@
 -- ==========================================
+-- PARTIE A0 : connexion NORD_USER
+-- Autoriser le schéma de secours à copier les concerts Nord
+-- (sans ce droit, la partie A échoue : ORA-00942)
+-- ==========================================
+
+GRANT SELECT ON concert TO donnees_user;
+
+-- ==========================================
 -- PARTIE A : connexion DONNEES_USER
 -- Creer une copie statique des concerts Nord
 -- ==========================================

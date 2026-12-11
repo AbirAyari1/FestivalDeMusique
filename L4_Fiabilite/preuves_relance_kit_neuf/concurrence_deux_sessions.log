@@ -1,0 +1,10 @@
+PARTIE 1 (sans verrou)
+ A1 achat 6 places OK (non validé)
+ B1 places restantes vues par B : 10
+ B1 achat 6 places OK
+ A3 constat : (10, 12) (capacité, places payées)
+PARTIE 2 (avec verrou)
+ A5 achat 6 places OK (non validé, CONCERT 900001 verrouillé)
+ A6 sessions bloquées : [(220, 'enq: TX - row lock contention', 57)]
+ B3 résultat après 3.1 s d'attente : ORA-20002: Sur-réservation refusée : concert 900001, 6 place(s) demandée(s), 4 restante(s) sur 10.
+ A8 constat : (10, 6, 4) (capacité, payées, restantes)
