@@ -1,4 +1,4 @@
-PROJET DATA STORAGE SYSTEMS — FESTIVAL DE MUSIQUE SUR TROIS SCÈNES
+PROJET DATA STORAGE SYSTEMS - FESTIVAL DE MUSIQUE SUR TROIS SCÈNES
 Groupe 04 · SGBD : Oracle (SQL Developer)
 =====================================================================
 
