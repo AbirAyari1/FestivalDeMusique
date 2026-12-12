@@ -1,26 +1,23 @@
-# L8 · ADR — Festival de Musique (Groupe 04)
+# L8 - ADR
 
-Ce dossier rassemble les fiches de décision d'architecture (ADR) du projet, rédigées au format demandé (`Projet_ADR_modele_et_consignes.docx`) et appuyées sur les données et mesures des livrables L1 à L7.
+On a écrit trois ADR, un par grand choix d'architecture du projet. Ils suivent le modèle donné avec le sujet (`Projet_ADR_modele_et_consignes`).
 
-## Contenu
-
-| Fichier | Domaine | Décision documentée | Livrables liés |
+| Fichier | Sujet | Ce qu'on a décidé | Livrables concernés |
 |---|---|---|---|
-| [`ADR-01_forfait_multi_scenes_tout_ou_rien.md`](./ADR-01_forfait_multi_scenes_tout_ou_rien.md) | Relationnel | Forfait multi-scènes « tout ou rien » et contrôle de jauge via `PKG_FORFAIT` (`SELECT ... FOR UPDATE`) | L1, L2, L4, L5 |
-| [`ADR-02_distribution_fragmentation_sharding.md`](./ADR-02_distribution_fragmentation_sharding.md) | Distribution | Fragmentation horizontale Oracle par scène et sharding MongoDB par zones `{SITE: 1, ID_PERSONNE: 1}` | L5, L6 |
-| [`ADR-03_architecture_nosql_catalogue_pic.md`](./ADR-03_architecture_nosql_catalogue_pic.md) | NoSQL | Catalogue concerts dans MongoDB et accès mémoire dans Redis (`HASH`, `SET`, `ZSET`) au pic de mise en vente | L2, L5, L7 |
-| [`scripts/verifier_mesures_adr.py`](./scripts/verifier_mesures_adr.py) | Contrôle | Recalcul et vérification croisée des chiffres cités dans les trois ADR à partir des CSV et journaux du dépôt | L3, L6, L7, L8 |
+| `ADR-01_forfait_multi_scenes_tout_ou_rien.md` | Relationnel | Le forfait multi-scènes passe par le package `PKG_FORFAIT`, avec un `SELECT ... FOR UPDATE` sur chaque concert | L1, L2, L4, L5 |
+| `ADR-02_distribution_fragmentation_sharding.md` | Distribution | Fragmentation Oracle par scène et sharding MongoDB par zones `{SITE: 1, ID_PERSONNE: 1}` | L5, L6 |
+| `ADR-03_architecture_nosql_catalogue_pic.md` | NoSQL | Catalogue des concerts dans MongoDB, lectures rapides dans Redis pendant le pic de mise en vente | L2, L5, L7 |
 
-Trois ADR sont fournis (un par domaine conseillé : relationnel, distribution, NoSQL) afin de couvrir l'ensemble de la grille de notation (`ADR-01` à `ADR-03`).
+Le sujet en demande deux. Dans le rapport, l'ADR-01 et l'ADR-02 sont dans le corps, en version un peu raccourcie pour tenir dans les 12 pages, et l'ADR-03 est en annexe. Les fichiers de ce dossier sont les versions complètes.
 
-## Point ouvert : contrainte imposée du Groupe 04
+## Contrainte imposée
 
-La contrainte spécifique attribuée au Groupe 04 n'apparaît ni dans le dépôt ni dans les documents de sujet. Les trois fiches retiennent donc une hypothèse cohérente avec ce qui a été mis en œuvre en L4–L7 (isolation/localisation des spectateurs par site et absence de sur-réservation au pic de mise en vente), signalée par `(à confirmer pour le groupe 04)`. Si l'enseignante a fixé une autre contrainte, elle devra être reportée dans la rubrique 1 de chaque ADR (avec une note de révision si elle modifie une décision).
+On n'a pas reçu de contrainte particulière pour le groupe 04. Chaque ADR dit donc quelle contrainte on s'est fixée nous-mêmes, en lien avec ce qu'on a construit en L4 à L7 : pas de sur-réservation au pic, données des spectateurs gardées sur leur site, aucune donnée personnelle de spectateur dans le catalogue NoSQL.
 
-## Vérification des chiffres
+## Vérifier les chiffres
 
 ```bash
 python L8_ADR/scripts/verifier_mesures_adr.py
 ```
 
-Le script relit `L3_Normalisation/operations_a_plat.zip`, `L6_Distribution/spectateurs_festival.csv`, `L7_NoSQL/concerts.csv` et `L6_Distribution/preuves/logs/*.txt`, puis vérifie que les valeurs citées dans les trois ADR correspondent exactement aux données du dépôt.
+Le script relit `L3_Normalisation/operations_a_plat.zip`, `L6_Distribution/spectateurs_festival.csv`, `L7_NoSQL/concerts.csv` et les logs de `L6_Distribution/preuves/logs/`, recalcule les chiffres cités dans les trois ADR et vérifie qu'ils correspondent.
